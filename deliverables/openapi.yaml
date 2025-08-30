@@ -1,0 +1,235 @@
+openapi: 3.0.3
+info:
+  title: BH LearnSphere API
+  version: 1.0.0
+  description: REST API for authentication, courses, quizzes, analytics, recommendations, and Q&A.
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /auth/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                email: { type: string }
+                password: { type: string }
+      responses: { '200': { description: Created } }
+  /auth/login:
+    post:
+      summary: Login and receive JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses: { '200': { description: OK } }
+  /me/profile:
+    get:
+      summary: Get current user profile
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /me/enrollments:
+    get:
+      summary: List my enrollments
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /courses:
+    get:
+      summary: List published courses
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create course (instructor/admin)
+      security: [ { bearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                desc: { type: string }
+                tags: { type: array, items: { type: string } }
+      responses: { '200': { description: OK } }
+  /courses/{id}:
+    get:
+      summary: Get course with lessons
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /courses/{id}/enroll:
+    post:
+      summary: Enroll in a course
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /instructor/courses:
+    get:
+      summary: List my instructor courses
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create course (instructor)
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /instructor/courses/{id}:
+    patch:
+      summary: Update a course
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /instructor/courses/{id}/lessons:
+    post:
+      summary: Add lesson to course
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /bank:
+    get:
+      summary: List question bank
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create question (mcq/tf/short)
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /bank/{id}:
+    patch:
+      summary: Update question
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+    delete:
+      summary: Delete question
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /quizzes:
+    get:
+      summary: List quizzes (admin/instructor)
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create quiz from bank
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /quizzes/by-course/{courseId}:
+    get:
+      summary: List quizzes for a course
+      parameters:
+        - in: path
+          name: courseId
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /quizzes/{id}:
+    get:
+      summary: Get quiz by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /quizzes/{id}/attempt:
+    post:
+      summary: Submit quiz attempt
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+  /analytics/admin:
+    get:
+      summary: Admin counters
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /analytics/instructor:
+    get:
+      summary: Instructor counters
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /recommendations:
+    get:
+      summary: Rule-based course recommendations
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /threads:
+    get:
+      summary: List threads by course
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: query
+          name: courseId
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create thread
+      security: [ { bearerAuth: [] } ]
+      responses: { '200': { description: OK } }
+  /threads/{id}/messages:
+    get:
+      summary: List messages
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+    post:
+      summary: Post message
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses: { '200': { description: OK } }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

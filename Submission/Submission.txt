@@ -1,0 +1,15 @@
+BH LearnSphere — Final Submission (Template)
+
+GitHub Repository: <link>
+Frontend (Vercel/Netlify): <link>
+Backend/API (Render/Railway): <link>  (health: /health)
+
+Demo Video (Loom/Drive): <link>
+Report (PDF): <link>
+AI Logic (PDF): <link>
+Slides (optional): <link>
+
+Test Accounts:
+- Admin: mrgoldenfoxnear@gmail.com / Pass123!
+- Instructor: instructor@demo.com / Pass123!
+- Student: student@demo.com / Pass123!
